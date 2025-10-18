@@ -1,0 +1,187 @@
+/* CountdownTimer.css */
+
+:root {
+    --primary: #007aff;
+    --accent: #00c6ff;
+    --bg: #f8f9fc;
+    --text-dark: #1a1a1a;
+    --text-light: #666;
+    --card-bg: #ffffff;
+    --shadow: rgba(0, 0, 0, 0.1);
+    --radius: 12px;
+  }
+  
+  body {
+    background: var(--bg);
+    font-family: "Inter", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    margin: 0;
+    color: var(--text-dark);
+  }
+  
+  /* Center the timer container */
+  .countdown-container {
+    max-width: 480px;
+    margin: 40px auto;
+    padding: 24px;
+    background: var(--card-bg);
+    border-radius: var(--radius);
+    box-shadow: 0 8px 20px var(--shadow);
+    text-align: center;
+    transition: all 0.3s ease;
+  }
+  
+  /* Header and timer titles */
+  .countdown-container h1,
+  .countdown-container h2,
+  .countdown-container h3 {
+    margin: 10px 0;
+    color: var(--text-dark);
+  }
+  
+  .countdown-container h1 {
+    font-size: 1.8rem;
+    font-weight: 700;
+  }
+  
+  .countdown-container h2 {
+    font-size: 1.4rem;
+    font-weight: 600;
+  }
+  
+  .countdown-container h3 {
+    font-size: 1.1rem;
+    font-weight: 500;
+    color: var(--text-light);
+  }
+  
+  /* GPS Time Display */
+  .gps-time {
+    font-weight: 600;
+    margin-bottom: 16px;
+    color: var(--primary);
+  }
+  
+  /* Countdown timer digits */
+  .timer-display {
+    font-size: 4rem;
+    font-weight: 700;
+    margin: 24px 0;
+    color: var(--primary);
+    text-shadow: 0 2px 8px rgba(0, 122, 255, 0.25);
+  }
+  
+  /* Message text */
+  .timer-message {
+    font-size: 1.1rem;
+    color: var(--text-light);
+    min-height: 32px;
+  }
+  
+  /* Flag section styling */
+  .flags-section {
+    margin-top: 20px;
+  }
+  
+  .flags-grid {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+  
+  .flag-item {
+    text-align: center;
+    transition: transform 0.3s ease, opacity 0.3s ease;
+  }
+  
+  .flag-item img {
+    width: 80px;
+    height: auto;
+    border-radius: var(--radius);
+    box-shadow: 0 4px 8px var(--shadow);
+  }
+  
+  .flag-item:hover {
+    transform: scale(1.05);
+  }
+  
+  /* Label below flags */
+  .flag-label {
+    margin-top: 6px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--text-dark);
+  }
+  
+  /* Buttons */
+  button {
+    padding: 10px 18px;
+    margin: 8px;
+    border: none;
+    border-radius: var(--radius);
+    background: linear-gradient(135deg, var(--primary), var(--accent));
+    color: white;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 4px 10px var(--shadow);
+    transition: background 0.3s ease, transform 0.2s ease;
+  }
+  
+  button:hover {
+    transform: translateY(-2px);
+    background: linear-gradient(135deg, var(--accent), var(--primary));
+  }
+  
+  button:active {
+    transform: scale(0.98);
+  }
+  
+  /* Confirmation overlay */
+  .confirmation-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.4);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+  }
+  
+  .confirmation-box {
+    background: var(--card-bg);
+    padding: 24px;
+    border-radius: var(--radius);
+    box-shadow: 0 8px 16px var(--shadow);
+    text-align: center;
+    max-width: 320px;
+    width: 90%;
+  }
+  
+  .confirmation-box p {
+    margin-bottom: 20px;
+    font-weight: 600;
+    color: var(--text-dark);
+  }
+  
+  /* Responsive design */
+  @media (max-width: 600px) {
+    .countdown-container {
+      margin: 20px;
+      padding: 16px;
+    }
+  
+    .timer-display {
+      font-size: 3rem;
+    }
+  
+    button {
+      font-size: 0.9rem;
+      padding: 8px 14px;
+    }
+  
+    .flag-item img {
+      width: 60px;
+    }
+  }
+  

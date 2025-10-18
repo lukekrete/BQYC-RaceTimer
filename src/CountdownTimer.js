@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef } from "react";
+import "./CountdownTimer.css";
 
 const initialFlags = {
   Div3Flag: true,
@@ -16,12 +17,14 @@ const sequenceTimers = {
 const flagDisplaySize = 80;
 
 const CountdownTimer = () => {
-  const [mode, setMode] = useState("welcome"); // welcome, manual, timeStart, preStart, sequence
+  const [mode, setMode] = useState("welcome");
   const [sequence, setSequence] = useState(1);
   const [timeLeft, setTimeLeft] = useState(sequenceTimers[1]);
   const [isRunning, setIsRunning] = useState(false);
   const [flagStates, setFlagStates] = useState(initialFlags);
-  const [message, setMessage] = useState("Prepare to Raise the Division 3 Flag");
+  const [message, setMessage] = useState(
+    "Prepare to Raise the Division 3 Flag"
+  );
   const [nextIntervalCountdown, setNextIntervalCountdown] = useState(null);
   const [confirmedStartTime, setConfirmedStartTime] = useState(null);
   const [waitTimeLeft, setWaitTimeLeft] = useState(null);
@@ -40,13 +43,11 @@ const CountdownTimer = () => {
   const audioTenCountRef = useRef(null);
   const tenCountPlayedRef = useRef(false);
 
-  // Update GPS time every second
   useEffect(() => {
     const interval = setInterval(() => setCurrentTime(new Date()), 1000);
     return () => clearInterval(interval);
   }, []);
 
-  // Format GPS time to 12-hour with AM/PM
   const formatGPSTime = (date) => {
     return date.toLocaleTimeString(undefined, {
       hour: "numeric",
@@ -57,7 +58,9 @@ const CountdownTimer = () => {
   };
 
   const formatTime = (seconds) => {
-    const m = Math.floor(seconds / 60).toString().padStart(2, "0");
+    const m = Math.floor(seconds / 60)
+      .toString()
+      .padStart(2, "0");
     const s = (seconds % 60).toString().padStart(2, "0");
     return `${m}:${s}`;
   };
@@ -69,7 +72,6 @@ const CountdownTimer = () => {
     return { hour: hour24, minute: parseInt(m, 10), second: parseInt(s, 10) };
   };
 
-  // Pre-start countdown for Time Start mode after Confirm
   useEffect(() => {
     if (!confirmedStartTime || mode !== "preStart") return;
 
@@ -78,12 +80,11 @@ const CountdownTimer = () => {
       const [hStr, mStr, sStr] = confirmedStartTime.split(":");
       if (!hStr || !mStr || !sStr) return;
 
-      const { hour: hour24, minute: m, second: s } = convertTo24Hour(
-        hStr,
-        mStr,
-        sStr,
-        ampm
-      );
+      const {
+        hour: hour24,
+        minute: m,
+        second: s,
+      } = convertTo24Hour(hStr, mStr, sStr, ampm);
 
       const target = new Date(now);
       target.setHours(hour24, m, s, 0);
@@ -181,7 +182,12 @@ const CountdownTimer = () => {
 
     switch (sequence) {
       case 1:
-        setFlagStates({ Div3Flag: false, PrepFlag: false, SharkFlag: true, Div1Flag: false });
+        setFlagStates({
+          Div3Flag: false,
+          PrepFlag: false,
+          SharkFlag: true,
+          Div1Flag: false,
+        });
         setSequence(2);
         setTimeLeft(sequenceTimers[2]);
         setMessage("Prepare to Raise the Prep Flag");
@@ -189,7 +195,12 @@ const CountdownTimer = () => {
         playShortHorn();
         break;
       case 2:
-        setFlagStates({ Div3Flag: false, PrepFlag: false, SharkFlag: false, Div1Flag: true });
+        setFlagStates({
+          Div3Flag: false,
+          PrepFlag: false,
+          SharkFlag: false,
+          Div1Flag: true,
+        });
         setSequence(3);
         setTimeLeft(sequenceTimers[3]);
         setMessage("Prepare to Raise the Prep Flag");
@@ -197,7 +208,12 @@ const CountdownTimer = () => {
         playShortHorn();
         break;
       case 3:
-        setFlagStates({ Div3Flag: false, PrepFlag: false, SharkFlag: false, Div1Flag: false });
+        setFlagStates({
+          Div3Flag: false,
+          PrepFlag: false,
+          SharkFlag: false,
+          Div1Flag: false,
+        });
         setMessage("Sequence Complete");
         setIsRunning(false);
         setNextIntervalCountdown(null);
@@ -217,7 +233,9 @@ const CountdownTimer = () => {
       setFlagStates((prev) => ({ ...prev, PrepFlag: true }));
       playShortHorn();
     } else if (timeLeft === 60) {
-      setMessage("Prepare to Lower the Division 3 Flag and Raise the Shark Flag");
+      setMessage(
+        "Prepare to Lower the Division 3 Flag and Raise the Shark Flag"
+      );
       setFlagStates((prev) => ({ ...prev, PrepFlag: false }));
       playLongHorn();
     }
@@ -293,21 +311,19 @@ const CountdownTimer = () => {
     setNextIntervalCountdown(sequenceTimers[1]);
   };
 
-  const handleStart = () => {
-    setIsRunning(true);
-  };
-
-  const handlePostpone = () => {
+  const handleStart = () => setIsRunning(true);
+  const handlePostpone = () =>
     setShowConfirmation({ message: "Postpone the timer?", action: "postpone" });
-  };
-
-  const handleSequenceReset = () => {
-    setShowConfirmation({ message: "Reset current sequence?", action: "sequenceReset" });
-  };
-
-  const handleFullReset = () => {
-    setShowConfirmation({ message: "Reset full timer and return to start screen?", action: "fullReset" });
-  };
+  const handleSequenceReset = () =>
+    setShowConfirmation({
+      message: "Reset current sequence?",
+      action: "sequenceReset",
+    });
+  const handleFullReset = () =>
+    setShowConfirmation({
+      message: "Reset full timer and return to start screen?",
+      action: "fullReset",
+    });
 
   const onConfirm = () => {
     if (!showConfirmation) return;
@@ -321,8 +337,18 @@ const CountdownTimer = () => {
           sequence === 1
             ? initialFlags
             : sequence === 2
-            ? { Div3Flag: false, PrepFlag: false, SharkFlag: true, Div1Flag: false }
-            : { Div3Flag: false, PrepFlag: false, SharkFlag: false, Div1Flag: true }
+            ? {
+                Div3Flag: false,
+                PrepFlag: false,
+                SharkFlag: true,
+                Div1Flag: false,
+              }
+            : {
+                Div3Flag: false,
+                PrepFlag: false,
+                SharkFlag: false,
+                Div1Flag: true,
+              }
         );
         setMessage("Prepare to Raise the Prep Flag");
         setIsRunning(false);
@@ -352,35 +378,53 @@ const CountdownTimer = () => {
   const renderFlag = (flagKey, raised) => {
     const isNextUp = !raised && nextUpFlag === flagKey;
     const isNextDown = raised && nextDownFlag === flagKey;
-    let size = isNextUp || isNextDown ? flagDisplaySize : flagDisplaySize * 0.75;
+    let size =
+      isNextUp || isNextDown ? flagDisplaySize : flagDisplaySize * 0.75;
     let opacity = isNextUp || isNextDown ? 1 : raised ? 1 : 0.3;
     const label = isNextUp ? "Next Up" : isNextDown ? "Next Down" : null;
     return (
-      <div key={flagKey} style={{ textAlign: "center", margin: 10 }}>
-        <img src={`${flagKey}.png`} alt={flagKey} style={{ width: size, opacity, transition: "all 0.3s ease-in-out" }} />
-        {label && <div style={{ fontWeight: "bold", marginTop: 5 }}>{label}</div>}
+      <div key={flagKey} className="flag-item" style={{ opacity }}>
+        <img
+          src={`${flagKey}.png`}
+          alt={flagKey}
+          style={{ width: size, transition: "all 0.3s ease-in-out" }}
+        />
+        {label && <div className="flag-label">{label}</div>}
       </div>
     );
   };
 
-  const loweredFlags = Object.keys(flagStates).filter((flag) => !flagStates[flag]);
-  const raisedFlags = Object.keys(flagStates).filter((flag) => flagStates[flag]);
+  const loweredFlags = Object.keys(flagStates).filter(
+    (flag) => !flagStates[flag]
+  );
+  const raisedFlags = Object.keys(flagStates).filter(
+    (flag) => flagStates[flag]
+  );
 
-  const sortedLowered = nextUpFlag && loweredFlags.includes(nextUpFlag)
-    ? [nextUpFlag, ...loweredFlags.filter((f) => f !== nextUpFlag)]
-    : loweredFlags;
+  const sortedLowered =
+    nextUpFlag && loweredFlags.includes(nextUpFlag)
+      ? [nextUpFlag, ...loweredFlags.filter((f) => f !== nextUpFlag)]
+      : loweredFlags;
 
-  const sortedRaised = nextDownFlag && raisedFlags.includes(nextDownFlag)
-    ? [nextDownFlag, ...raisedFlags.filter((f) => f !== nextDownFlag)]
-    : raisedFlags;
+  const sortedRaised =
+    nextDownFlag && raisedFlags.includes(nextDownFlag)
+      ? [nextDownFlag, ...raisedFlags.filter((f) => f !== nextDownFlag)]
+      : raisedFlags;
 
   if (mode === "welcome") {
     return (
-      <div style={{ fontFamily: "Arial", maxWidth: 460, margin: "auto", textAlign: "center" }}>
+      <div className="countdown-container">
         <h1>Welcome to Rabbit RC Timer</h1>
-        <button onClick={() => { setMode("manual"); handleManualStart(); }} style={{ padding: 10, margin: 10 }}>Manual Start</button>
-        <button onClick={() => setMode("timeStart")} style={{ padding: 10, margin: 10 }}>Time Start</button>
-        <div style={{ fontSize: 20, marginTop: 20 }}>
+        <button
+          onClick={() => {
+            setMode("manual");
+            handleManualStart();
+          }}
+        >
+          Manual Start
+        </button>
+        <button onClick={() => setMode("timeStart")}>Time Start</button>
+        <div className="gps-time">
           Current GPS Time: {formatGPSTime(currentTime)}
         </div>
       </div>
@@ -389,14 +433,23 @@ const CountdownTimer = () => {
 
   if (mode === "timeStart") {
     return (
-      <div style={{ fontFamily: "Arial", maxWidth: 460, margin: "auto", textAlign: "center" }}>
+      <div className="countdown-container">
         <h2>Select Start Time</h2>
-        <div style={{ display: "flex", justifyContent: "center", gap: 10, marginTop: 10 }}>
+        <div
+          style={{
+            display: "flex",
+            justifyContent: "center",
+            gap: 10,
+            marginTop: 10,
+          }}
+        >
           <select value={hour} onChange={(e) => setHour(e.target.value)}>
             {[...Array(12).keys()].map((i) => {
               const val = (i + 1).toString().padStart(2, "0");
               return (
-                <option key={val} value={val}>{val}</option>
+                <option key={val} value={val}>
+                  {val}
+                </option>
               );
             })}
           </select>
@@ -405,14 +458,18 @@ const CountdownTimer = () => {
             {[...Array(61).keys()].map((i) => {
               const val = i.toString().padStart(2, "0");
               return (
-                <option key={val} value={val}>{val}</option>
+                <option key={val} value={val}>
+                  {val}
+                </option>
               );
             })}
           </select>
           <span>:</span>
           <select value={second} onChange={(e) => setSecond(e.target.value)}>
             {["00", "30"].map((val) => (
-              <option key={val} value={val}>{val}</option>
+              <option key={val} value={val}>
+                {val}
+              </option>
             ))}
           </select>
           <select value={ampm} onChange={(e) => setAmPm(e.target.value)}>
@@ -420,7 +477,7 @@ const CountdownTimer = () => {
             <option value="PM">PM</option>
           </select>
         </div>
-        <div style={{ fontSize: 20, marginTop: 10, marginBottom: 20 }}>
+        <div className="gps-time">
           Current GPS Time: {formatGPSTime(currentTime)}
         </div>
         <div>
@@ -430,7 +487,6 @@ const CountdownTimer = () => {
               setConfirmedStartTime(timeString);
               setMode("preStart");
             }}
-            style={{ padding: 10, marginRight: 10 }}
           >
             Confirm
           </button>
@@ -439,7 +495,6 @@ const CountdownTimer = () => {
               setMode("welcome");
               setConfirmedStartTime(null);
             }}
-            style={{ padding: 10 }}
           >
             Cancel
           </button>
@@ -448,83 +503,54 @@ const CountdownTimer = () => {
     );
   }
 
-  // Main app screen for preStart and sequence
   return (
-    <div style={{ fontFamily: "Arial", maxWidth: 460, margin: "auto", textAlign: "center" }}>
-      <div style={{ fontSize: 20, fontWeight: "bold", margin: 10 }}>
-        GPS Time: {formatGPSTime(currentTime)}
-      </div>
+    <div className="countdown-container">
+      <div className="gps-time">GPS Time: {formatGPSTime(currentTime)}</div>
       <h2>
-        Rabbit RC Timer - {mode === "preStart" ? "Pre-Start" : mode === "sequence" ? `Sequence ${sequence}` : mode}
+        Rabbit RC Timer -{" "}
+        {mode === "preStart"
+          ? "Pre-Start"
+          : mode === "sequence"
+          ? `Sequence ${sequence}`
+          : mode}
       </h2>
-      <div style={{ fontSize: 72, fontWeight: "bold", margin: "20px 0" }}>
-        {formatTime(timeLeft)}
-      </div>
-      <p style={{ fontSize: 20, minHeight: 30 }}>
-        {message} {nextIntervalCountdown !== null ? ` in ${formatTime(nextIntervalCountdown)}` : ""}
+      <div className="timer-display">{formatTime(timeLeft)}</div>
+      <p className="timer-message">
+        {message}{" "}
+        {nextIntervalCountdown !== null
+          ? ` in ${formatTime(nextIntervalCountdown)}`
+          : ""}
       </p>
 
-      <div>
+      <div className="flags-section">
         <h3>Raised Flags</h3>
-        <div style={{ display: "flex", justifyContent: "center", flexWrap: "wrap" }}>
+        <div className="flags-grid">
           {sortedRaised.map((flag) => renderFlag(flag, true))}
         </div>
       </div>
 
-      <div>
+      <div className="flags-section">
         <h3>Lowered Flags</h3>
-        <div style={{ display: "flex", justifyContent: "center", flexWrap: "wrap" }}>
+        <div className="flags-grid">
           {sortedLowered.map((flag) => renderFlag(flag, false))}
         </div>
       </div>
 
       <div style={{ marginTop: 20 }}>
         {!isRunning && mode === "sequence" && (
-          <button onClick={handleStart} style={{ padding: 10, marginRight: 10 }}>
-            Start
-          </button>
+          <button onClick={handleStart}>Start</button>
         )}
-        {isRunning && (
-          <button onClick={handlePostpone} style={{ padding: 10, marginRight: 10 }}>
-            Postpone
-          </button>
-        )}
-        <button onClick={handleSequenceReset} style={{ padding: 10, marginRight: 10 }}>
-          Sequence Reset
-        </button>
-        <button onClick={handleFullReset} style={{ padding: 10 }}>
-          Full Reset
-        </button>
+        {isRunning && <button onClick={handlePostpone}>Postpone</button>}
+        <button onClick={handleSequenceReset}>Sequence Reset</button>
+        <button onClick={handleFullReset}>Full Reset</button>
       </div>
 
       {showConfirmation && (
-        <div
-          style={{
-            position: "fixed",
-            inset: 0,
-            backgroundColor: "rgba(0,0,0,0.5)",
-            display: "flex",
-            justifyContent: "center",
-            alignItems: "center",
-            zIndex: 1000,
-          }}
-        >
-          <div
-            style={{
-              backgroundColor: "#fff",
-              padding: 20,
-              borderRadius: 8,
-              maxWidth: 300,
-              textAlign: "center",
-            }}
-          >
-            <p style={{ marginBottom: 20, fontWeight: "bold" }}>{showConfirmation.message}</p>
-            <button style={{ padding: 10, marginRight: 10 }} onClick={onConfirm}>
-              Yes
-            </button>
-            <button style={{ padding: 10 }} onClick={onCancel}>
-              No
-            </button>
+        <div className="confirmation-overlay">
+          <div className="confirmation-box">
+            <p>{showConfirmation.message}</p>
+            <button onClick={onConfirm}>Yes</button>
+            <button onClick={onCancel}>No</button>
           </div>
         </div>
       )}
